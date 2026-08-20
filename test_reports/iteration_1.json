@@ -1,0 +1,41 @@
+{
+  "summary": "Backend-only regression test for PT Tunas Mandiri ERP. Executed 22 pytest cases covering all 15 requested scenarios (auth, master CRUD, shipment auto cash-out, invoice creation & business rules, payment partial/full/overpayment/paid guard, receivables aging, expenses, cash, ledger, dashboard, audit, auth guards). 100% pass rate.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/customers, /drivers, /trucks, /routes", "issue": "Pydantic model auto-generates a UUID id when caller omits it; combined with Body(Customer) this means clients could POST an `id` and override server assignment. Low risk but recommend excluding id from create schema."},
+      {"endpoint": "POST /api/expenses & /api/cash", "issue": "Only nominal<0 rejected; nominal==0 is accepted. Spec (TEST 10) says nominal>0 should create cash-out. Currently a 0-value expense would still create a 0-nominal cash-out entry (minor)."},
+      {"endpoint": "startup seed", "issue": "seed_admin re-syncs password on startup — good. However CORS is `allow_origins=['*']` with `allow_credentials=True`, which browsers reject; not a functional problem for Bearer-token flow but should be tightened for production."},
+      {"endpoint": "PUT /api/shipments/{id}", "issue": "When status changes away from completed/in_transit/scheduled (e.g., back to draft), existing cash-out entries are deleted correctly; but there is no rollback if downstream ops fail. Not observed to fail in tests."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Optional) Reject expense/cash creation with nominal == 0 (currently only <0 rejected).",
+    "(Optional) Use dedicated Create*In pydantic schemas so client-supplied id/customer_code/created_at cannot override server-assigned values."
+  ],
+  "critical_code_review_comments": [
+    "server.py is 963 lines — approaching the 700-line guideline; consider splitting into routers (auth, customers, shipments, invoices, payments, cash, dashboard).",
+    "Numbering via find_one_and_update on counters is atomic — good.",
+    "Invoice business rules (same customer, not-already-invoiced, not-cancelled) enforced in create_invoice — verified passing.",
+    "Payment overpayment guard uses `body.amount > outstanding + 0.01` — correct tolerance for floats.",
+    "MongoDB _id excluded consistently via {'_id': 0} projections and strip_id helper — good.",
+    "CORS: allow_credentials=True combined with allow_origins=['*'] is invalid per CORS spec; browsers will refuse credentialed requests. Acceptable for JWT bearer flow but should be tightened.",
+    "get_current_user returns 401 with dict['password_hash', '_id'] projected out — clean.",
+    "No rate limit/brute-force lockout on /api/auth/login (spec playbook mentions 5-fail lockout — NOT implemented). If required by spec, this is a gap."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {"backend": "100% (22/22)", "frontend": "not tested (backend-only per request)"},
+  "test_credentials": "Admin: nano.supriatna80@gmail.com / admin123 (valid, super_admin role).",
+  "seed_data_creation": "Test suite created TEST-prefixed customers/shipments/invoices/payments/expenses/cash entries. Customer CRUD test cleans up its own record. Other test data left in DB (as instructed to preserve demo).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend fully passing at 100%. If frontend testing later requested, note: auth uses Bearer JWT in localStorage 'tm_token'. All UI text in Bahasa Indonesia. Invoice cannot be created twice for same shipment; overpayment blocked; auto cash-in on payment (kategori='Pelunasan Invoice') and cash-out on shipment/expense creation confirmed working.",
+  "rca of the issue": "N/A — no blocking issues found. One tests-file iteration issue (test relying on session-fixture state across xdist workers) fixed by making TestInvoiceValidations self-contained."
+}

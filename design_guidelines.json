@@ -1,0 +1,133 @@
+{
+  "typography": {
+    "fonts": {
+      "headings": "'Manrope', sans-serif",
+      "body": "'IBM Plex Sans', sans-serif"
+    },
+    "hierarchy": {
+      "h1": "text-2xl sm:text-3xl font-bold tracking-tight text-slate-900",
+      "h2": "text-xl sm:text-2xl font-semibold tracking-tight text-slate-800",
+      "h3": "text-lg sm:text-xl font-medium text-slate-800",
+      "h4": "text-base font-semibold text-slate-700",
+      "body": "text-sm text-slate-600 leading-relaxed",
+      "small": "text-xs text-slate-500",
+      "overline": "text-xs font-bold uppercase tracking-wider text-slate-500"
+    },
+    "instructions": "Import Google fonts via @import in index.css. Avoid generic 'Inter' for headings to maintain a corporate yet distinct identity. Keep text readable and dense for the dashboard data."
+  },
+  "colors": {
+    "theme": "light_dominant",
+    "primary": {
+      "hex": "#059669",
+      "tailwind": "bg-emerald-600",
+      "usage": "Primary buttons, active states, active sidebar items, progress indicators"
+    },
+    "sidebar": {
+      "hex": "#0f172a",
+      "tailwind": "bg-slate-900",
+      "usage": "Left sidebar background, highly contrasted to #f1f5f9 main content"
+    },
+    "background": {
+      "hex": "#f1f5f9",
+      "tailwind": "bg-slate-100",
+      "usage": "Main content background behind cards and page wrappers"
+    },
+    "surface": {
+      "hex": "#ffffff",
+      "tailwind": "bg-white",
+      "usage": "Cards, modals, dropdowns, tables, topbar"
+    },
+    "semantic": {
+      "revenue": "text-blue-600 bg-blue-50 border-blue-200",
+      "expense": "text-amber-600 bg-amber-50 border-amber-200",
+      "overdue": "text-red-600 bg-red-50 border-red-200",
+      "profit": "text-emerald-600 bg-emerald-50 border-emerald-200",
+      "settled": "text-emerald-600 bg-emerald-50 border-emerald-200"
+    },
+    "instructions": "Update index.css root variables to match this corporate palette. Overwrite standard shadcn black/white with these slate and emerald hues. Do not use transparent backgrounds for dropdowns/modals."
+  },
+  "visual_enhancers": {
+    "borders": "1px solid border-slate-200 for cards, table cells, and sections.",
+    "shadows": {
+      "card": "shadow-sm shadow-slate-200/50",
+      "dropdown": "shadow-lg shadow-slate-900/10",
+      "modal": "shadow-xl shadow-slate-900/20"
+    },
+    "radius": "rounded-lg (0.5rem) for main cards, rounded-md (0.375rem) for buttons and inputs.",
+    "instructions": "Avoid heavy drop shadows. Keep interfaces flat, card-based with subtle 1px slate-200 borders to segregate data cleanly."
+  },
+  "component_name": {
+    "Sidebar": "Fixed left drawer (slate-900), text-slate-300, active items emerald-600 text-white. Mobile converts to temporary drawer. Group items: MENU UTAMA, MANAJEMEN KEUANGAN, dll.",
+    "Topbar": "White background, fixed top, global search input, user avatar dropdown. border-b border-slate-200.",
+    "KPICards": "White background, p-4 to p-6, subtle border, icon in semantic color (blue, green, amber) wrapped in a light rounded background.",
+    "DataTable": "Horizontal scrolling for mobile, dense padding (py-2 px-3), sticky header with bg-slate-50, alternating row colors or hover:bg-slate-50.",
+    "StatusBadge": "inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold. Color matched to status.",
+    "InvoicePreview": "A4 proportioned container (aspect-[1/1.414]), white background, black/dark-slate text, minimal colors for printing."
+  },
+  "grids": {
+    "dashboard_top": "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4",
+    "dashboard_charts": "grid grid-cols-1 lg:grid-cols-3 gap-6 (2 cols for main chart, 1 col for secondary)",
+    "form_grid": "grid grid-cols-1 md:grid-cols-2 gap-4 or gap-6"
+  },
+  "layouts": {
+    "app_shell": "flex h-screen overflow-hidden bg-slate-100",
+    "sidebar": "w-64 flex-shrink-0 hidden lg:flex flex-col bg-slate-900",
+    "main_content": "flex-1 flex flex-col min-w-0 overflow-hidden",
+    "topbar": "h-16 flex-shrink-0 bg-white border-b border-slate-200 flex items-center justify-between px-4 lg:px-6",
+    "page_content": "flex-1 overflow-auto p-4 lg:p-6"
+  },
+  "motion": {
+    "interactions": "transition-colors duration-200 ease-in-out for buttons and links.",
+    "dropdowns": "animate-in fade-in zoom-in-95 duration-100",
+    "modals": "animate-in slide-in-from-bottom-4 fade-in duration-200"
+  },
+  "accessibility": {
+    "contrast": "Ensure text colors meet 4.5:1 ratio. Overdue text must use red-600/700 on light backgrounds.",
+    "testing": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case."
+  },
+  "media": {
+    "icons": "Use lucide-react. Standardize stroke-width to 2 or 1.5. Sizes typically w-4 h-4 for inline, w-5 h-5 for sidebar, w-6 h-6 for KPI.",
+    "format": "Currency MUST follow 'Rp 1.500.000' format. Dates MUST be 'DD/MM/YYYY'."
+  },
+  "3d_libraries": {
+    "charts": "recharts (LineChart for omzet, BarChart for utilization/expense, PieChart for aging/margin). Avoid 3D, keep charts flat and professional."
+  },
+  "image_urls": {
+    "login_background": {
+      "url": "https://images.unsplash.com/photo-1766785368863-f2188a8c8b32?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTJ8MHwxfHNlYXJjaHwxfHx0cnVja3MlMjBvbiUyMGhpZ2h3YXklMjBsb2dpc3RpY3N8ZW58MHx8fHwxNzg3MjI0MDYwfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Two semi-trucks driving on a highway",
+      "category": "login_page",
+      "usage": "Use as a full-cover background image for the login screen behind a semi-transparent overlay or on the side of a split screen layout."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Use .js/.jsx extensions for all React components. Do NOT use .tsx.",
+    "Customize Shadcn UI primitives to remove default roundness if needed; keep radius to md or lg.",
+    "Format ALL currency using a utility function to 'Rp 1.500.000'.",
+    "Format ALL dates using date-fns or native Intl to 'DD/MM/YYYY'.",
+    "Use Lucide-React for standard iconography.",
+    "Implement the left sidebar in dark slate (#0f172a) with white/emerald text.",
+    "Ensure horizontal scroll wrapper (overflow-x-auto) on all tables to prevent mobile layout breakage.",
+    "Map semantic colors rigorously: Blue for Revenue/Cash-in, Amber for Expense/Biaya, Red for Overdue/Piutang telat, Green for Lunas/Profit.",
+    "Add 'data-testid' to ALL buttons, inputs, links, and major semantic blocks.",
+    "Use Sonner for toast notifications.",
+    "Ensure language is strictly Bahasa Indonesia for all UI elements (Dashboard, Transaksi Ritase, Faktur/Invoice, dll).",
+    "Add logic to conditionally format aging receivables colors: >30/>60/>90/>1yr."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects carefully, mostly for sticky headers or dropdowns if needed. For this ERP, prioritize solid cards.",
+    "You MUST NOT apply universal transition. Eg: `transition: all`. Always add transitions for specific interactive elements excluding transforms.",
+    "You MUST NOT center align the app container, ie do not add `.App { text-align: center; }` in the css file.",
+    "Always use modern button styles with interaction animations & color relevant to the app style.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions. Static = dead.",
+    "Use generous spacing. Cramped designs look cheap, although dashboards need balanced density.",
+    "Missing image categories = use provided image URLs. Do NOT use placeholder text.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Use `sonner` for toasts."
+  ]
+}
