@@ -51,10 +51,13 @@ export default function InvoicePrint() {
 
       <div className="print-page max-w-4xl mx-auto bg-white shadow-lg p-10" style={{ minHeight: "297mm" }}>
         <div className="flex justify-between border-b-2 border-slate-800 pb-4 mb-6">
-          <div>
-            <div className="text-2xl font-bold text-slate-900">PT TUNAS MANDIRI</div>
-            <div className="text-xs text-slate-600 mt-1">Jl. Raya Serang KM 12, Tangerang</div>
-            <div className="text-xs text-slate-600">Telp: (021) 1234-5678 · Email: finance@tunasmandiri.co.id</div>
+          <div className="flex items-center gap-4">
+            <img src="https://customer-assets-4nw71qhi.emergentagent.net/job_tunas-logistik/artifacts/g0s6axoq_WhatsApp%20Image%202026-06-08%20at%2006.22.40.jpeg" alt="TM Logo" className="w-20 h-20 object-contain" />
+            <div>
+              <div className="text-2xl font-bold text-slate-900">PT TUNAS MANDIRI</div>
+              <div className="text-xs text-slate-600 mt-1">Jl. Raya Serang KM 12, Tangerang</div>
+              <div className="text-xs text-slate-600">Telp: (021) 1234-5678 · Email: finance@tunasmandiri.co.id</div>
+            </div>
           </div>
           <div className="text-right">
             <div className="text-2xl font-bold text-emerald-700">INVOICE</div>

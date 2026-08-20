@@ -41,8 +41,8 @@ export default function Login() {
         <div className="absolute inset-0 bg-slate-900/70" />
         <div className="relative z-10 p-12 flex flex-col justify-between text-white">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-emerald-500 rounded-lg flex items-center justify-center">
-              <Truck className="w-7 h-7" />
+            <div className="w-14 h-14 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1.5">
+              <img src="https://customer-assets-4nw71qhi.emergentagent.net/job_tunas-logistik/artifacts/g0s6axoq_WhatsApp%20Image%202026-06-08%20at%2006.22.40.jpeg" alt="TM Logo" className="w-full h-full object-contain" />
             </div>
             <div>
               <div className="font-bold text-xl">PT TUNAS MANDIRI</div>
@@ -60,8 +60,8 @@ export default function Login() {
       <div className="flex-1 flex items-center justify-center p-6 lg:p-12">
         <div className="w-full max-w-md">
           <div className="lg:hidden flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center">
-              <Truck className="w-6 h-6 text-white" />
+            <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1 border border-slate-200">
+              <img src="https://customer-assets-4nw71qhi.emergentagent.net/job_tunas-logistik/artifacts/g0s6axoq_WhatsApp%20Image%202026-06-08%20at%2006.22.40.jpeg" alt="TM Logo" className="w-full h-full object-contain" />
             </div>
             <div>
               <div className="font-bold text-lg text-slate-900">PT TUNAS MANDIRI</div>

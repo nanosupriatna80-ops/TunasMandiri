@@ -54,8 +54,8 @@ function SidebarInner({ onNav }) {
   return (
     <div className="h-full flex flex-col bg-slate-900 text-slate-200 w-64">
       <div className="px-5 py-5 border-b border-slate-800 flex items-center gap-3">
-        <div className="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center">
-          <Truck className="w-6 h-6 text-white" />
+        <div className="w-11 h-11 bg-white rounded-lg flex items-center justify-center overflow-hidden p-1 flex-shrink-0">
+          <img src="https://customer-assets-4nw71qhi.emergentagent.net/job_tunas-logistik/artifacts/g0s6axoq_WhatsApp%20Image%202026-06-08%20at%2006.22.40.jpeg" alt="TM Logo" className="w-full h-full object-contain" />
         </div>
         <div>
           <div className="font-bold text-white text-sm leading-tight">PT TUNAS MANDIRI</div>
