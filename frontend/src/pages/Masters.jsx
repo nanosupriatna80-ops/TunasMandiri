@@ -10,10 +10,11 @@ export function Pelanggan() {
       subtitle="Kelola master data customer"
       endpoint="/customers"
       testId="pelanggan"
-      defaultRow={{ customer_code: "", nama: "", alamat: "", hp: "", email: "", npwp: "", top_days: 30, status: "aktif" }}
+      defaultRow={{ customer_code: "", nama: "", invoice_abbrev: "", alamat: "", hp: "", email: "", npwp: "", top_days: 30, status: "aktif" }}
       fields={[
         { name: "customer_code", label: "Kode (auto jika kosong)" },
         { name: "nama", label: "Nama Perusahaan" },
+        { name: "invoice_abbrev", label: "Singkatan Invoice (auto dari nama jika kosong, mis. KINO)" },
         { name: "alamat", label: "Alamat", full: true },
         { name: "hp", label: "No HP" },
         { name: "email", label: "Email" },
@@ -24,6 +25,7 @@ export function Pelanggan() {
       columns={[
         { key: "customer_code", label: "Kode" },
         { key: "nama", label: "Nama" },
+        { key: "invoice_abbrev", label: "Singkatan", render: (r) => <span className="font-mono text-xs text-slate-600">{r.invoice_abbrev || "auto"}</span> },
         { key: "hp", label: "HP" },
         { key: "top_days", label: "TOP", render: (r) => `${r.top_days} hari` },
         { key: "status", label: "Status", render: (r) => <StatusBadge value={r.status} /> },

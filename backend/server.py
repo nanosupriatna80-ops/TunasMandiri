@@ -107,6 +107,42 @@ async def next_no(prefix: str) -> str:
     return f"{prefix}-{ym}-{seq:05d}"
 
 
+ROMAN_MONTHS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+
+
+def derive_abbrev(name: str) -> str:
+    """Turn 'PT KINO INDONESIA' -> 'KINO', 'PT. Enseval Putera Megatrading' -> 'ENSEVAL'."""
+    if not name:
+        return "CUST"
+    n = name.strip().upper()
+    # Strip common Indonesian company prefixes
+    for prefix in ["PT.", "PT ", "CV.", "CV ", "UD.", "UD ", "PT-", "CV-"]:
+        if n.startswith(prefix):
+            n = n[len(prefix):].strip()
+            break
+    tokens = n.split()
+    if not tokens:
+        return "CUST"
+    first = tokens[0]
+    # Keep only alphanumerics
+    cleaned = "".join(c for c in first if c.isalnum())
+    return cleaned or "CUST"
+
+
+async def next_invoice_no(cust: Dict[str, Any], invoice_date_iso: str) -> str:
+    """Format: INV/{seq:03d}/TM-{ABBREV}/{ROMAN_MONTH}/{YEAR}, sequence resets monthly per customer."""
+    d = parse_date(invoice_date_iso)
+    year = d.year
+    month = d.month
+    abbrev = (cust.get("invoice_abbrev") or derive_abbrev(cust.get("nama", ""))).upper()
+    key = f"INV-{abbrev}-{year}{month:02d}"
+    doc = await db.counters.find_one_and_update(
+        {"_id": key}, {"$inc": {"seq": 1}}, upsert=True, return_document=True,
+    )
+    seq = doc["seq"] if doc else 1
+    return f"INV/{seq:03d}/TM-{abbrev}/{ROMAN_MONTHS[month-1]}/{year}"
+
+
 # ---------------- Models ----------------
 class LoginIn(BaseModel):
     email: str
@@ -127,6 +163,7 @@ class Customer(BaseModel):
     id: str = Field(default_factory=new_id)
     customer_code: str = ""
     nama: str
+    invoice_abbrev: str = ""
     alamat: str = ""
     hp: str = ""
     email: str = ""
@@ -597,7 +634,10 @@ async def create_invoice(body: InvoiceCreate, user=Depends(get_current_user)):
     ppn_amount = round(subtotal * body.ppn_rate / 100, 2) if body.include_ppn else 0
     pph_amount = round(subtotal * body.pph_rate / 100, 2) if body.include_pph else 0
     grand_total = subtotal + ppn_amount - pph_amount
-    inv_no = await next_no("INV")
+    cust_doc = await db.customers.find_one({"id": body.cust_id}, {"_id": 0})
+    if not cust_doc:
+        raise HTTPException(404, "Customer tidak ditemukan")
+    inv_no = await next_invoice_no(cust_doc, body.invoice_date)
     inv_date = parse_date(body.invoice_date)
     due_date = (inv_date + timedelta(days=body.top_days)).date().isoformat()
     inv = {
